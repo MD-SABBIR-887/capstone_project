@@ -1,0 +1,98 @@
+/* Admin area — approved design A "Teal rail, queue + money". Layout reuses the Seller center rail (seller.css).
+   Every colour is a var(--color-…) filled from src/constant.js. */
+
+.admin-rail__logo rect { fill: var(--color-member); }
+.admin-rail__logo path { stroke: var(--color-ink); }
+.admin-rail__django { margin-top: auto; }
+
+.admin-page { display: flex; flex-direction: column; gap: 20px; }
+.admin-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.admin-head p { margin: 4px 0 0; }
+.admin-head__tools { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Review queue */
+.review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+.review-grid--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+
+.review-card {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-card--seller { box-shadow: inset 4px 0 0 var(--color-member); }
+.review-card--report { box-shadow: inset 4px 0 0 var(--color-danger); }
+.review-card--closed { box-shadow: none; }
+.review-card__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.review-card__tag { align-self: flex-start; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.review-card__tag--seller { background: var(--color-member-tint); color: var(--color-on-member); }
+.review-card__tag--report { background: var(--color-danger-tint); color: var(--color-danger); }
+.review-card__text { margin: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14.5px; }
+.review-card__text strong a { color: var(--color-ink); }
+.review-card__text span { color: var(--color-muted); }
+.review-card__quote { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--color-ground); font-size: 14px; }
+.review-card__meta { margin: 0; font-size: 13px; color: var(--color-muted); }
+.review-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.review-card__reason { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+
+.review-card__reason input,
+.reason-inline input,
+.commission-cell input,
+.range-form input {
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 14px;
+}
+
+/* Money */
+.money-bar { display: flex; flex-direction: column; gap: 12px; }
+.money-bar__title { font-size: 14px; font-weight: 600; }
+.money-bar__track { display: flex; height: 20px; border-radius: 6px; overflow: hidden; gap: 2px; background: var(--color-surface); }
+.money-bar__track--empty { background: var(--color-line); }
+.money-bar__part--sellers { background: var(--color-primary); }
+.money-bar__part--commission { background: var(--color-member); }
+.money-bar__part--refunds { background: var(--color-danger); }
+.money-bar__legend { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
+.money-bar__key { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }
+
+.range-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.range-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--color-muted); }
+
+/* Tiles + commission */
+.admin-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.admin-tiles--one { grid-template-columns: minmax(0, 420px); }
+.admin-tile { padding: 16px 18px; border-radius: 14px; background: var(--color-surface); border: 1px solid var(--color-line); display: flex; flex-direction: column; gap: 2px; }
+.admin-tile span { font-size: 13px; color: var(--color-muted); }
+.admin-tile strong { font-family: var(--font-heading); font-size: 26px; font-variant-numeric: tabular-nums; }
+
+.commission-tile { padding: 16px 18px; border-radius: 14px; background: var(--color-primary); color: var(--color-on-primary); display: flex; flex-direction: column; gap: 4px; }
+.commission-tile__label { font-size: 13px; color: var(--color-on-primary-muted); }
+.commission-tile__value { font-family: var(--font-heading); font-size: 26px; }
+.commission-tile__hint { font-size: 12.5px; color: var(--color-on-primary-muted); }
+.commission-tile__change { align-self: flex-start; padding: 4px 0; border: 0; background: none; color: var(--color-member); font-weight: 700; cursor: pointer; }
+.commission-tile__form { display: flex; flex-direction: column; gap: 8px; }
+.commission-tile__input { display: flex; align-items: center; gap: 6px; font-family: var(--font-heading); font-size: 22px; }
+.commission-tile__input input { width: 110px; height: 42px; padding: 0 10px; border: 0; border-radius: 8px; font-size: 18px; color: var(--color-ink); }
+.commission-tile__error { font-size: 13px; color: var(--color-member); }
+.commission-tile__buttons { display: flex; align-items: center; gap: 12px; }
+.commission-tile__cancel { color: var(--color-on-primary-muted); }
+
+.commission-cell { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.commission-cell input { width: 84px; }
+.reason-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: flex-end; }
+.reason-inline input { min-width: 220px; }
+
+/* Print: only the report */
+@media print {
+  .seller-rail, .no-print, .site-header, .member-strip, .toast { display: none !important; }
+  .seller, .seller-main { display: block; padding: 0; background: var(--color-surface); }
+  .dash-money, .admin-tile { break-inside: avoid; }
+}
